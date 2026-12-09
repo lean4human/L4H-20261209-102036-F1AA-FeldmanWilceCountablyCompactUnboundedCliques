@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-102036-F1AA-FeldmanWilceCountablyCompactUnboundedCliques",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a countably compact Hausdorff space $X$ with a closed orthogonality relation $R\\subseteq X\\times X$ such that every $R$-clique is finite and there is no $N\\in\\mathbb N$ with $|K|\\le N$ for every $R$-clique $K$?",
+          "title": "Feldman–Wilce Question 1 on finite unbounded cliques in a countably compact space",
+          "value": "An example separates the bounded clique property from countable compactness even for Hausdorff spaces."
+        },
+        "zh": {
+          "statement": "是否存在一个可数紧的 Hausdorff 空间 $X$ 及其上的闭正交关系 $R\\subseteq X\\times X$，使每个 $R$-团都有限，且不存在 $N\\in\\mathbb N$ 使每个 $R$-团 $K$ 均满足 $|K|\\le N$？",
+          "title": "Feldman–Wilce 问题 1（可数紧空间中的有限团无统一上界）",
+          "value": "这样的例子表明，即使在 Hausdorff 空间中，可数紧性也不足以蕴含有界团性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David V. Feldman",
+          "Alexander Wilce"
+        ],
+        "locator": "§1, Question 1, printed p. 5 (PDF p. 5). See Definition 1 (p. 2), Remark 1(ii) (p. 3), Lemma 2 (p. 4), and the conditional construction in §4 (p. 10).",
+        "path": "README.md",
+        "prior_credit": "Feldman and Wilce prove the equivalence between countable compactness and the finite clique property for T₁ spaces in Lemma 2. In §4 they give a conditional finite-block construction and isolate the existence of a dense countably compact selector of free ultrafilters containing partial sections. The cited TrureTuring theorem constructs a selector and a closed fibre graph. With blocks of size n + 1 its conclusion gives the required Hausdorff witness and cliques of every finite size.",
+        "revision": "b48d5c441407f57fe6cbeba7d68bea86707c209a",
+        "sha256": "2eea87875e1f545f74f40f4a366d4a105acb5d331159e171b9e2aeded0da1f5d"
+      },
+      "state": "preparing",
+      "target_digest": "6db1edcbaf097fa44ea4722298c3b6c2b69457e1c45fd3ecb0b5889251c9c3bc"
+    }
+  }
 }
