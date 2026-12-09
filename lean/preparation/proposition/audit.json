@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty carrier is Hausdorff, but it satisfies the uniform clique bound zero, which the full conjunction rules out.",
+      "clause": "hausdorff-witness",
+      "conclusion": "A Hausdorff witness realizes the explicit Hausdorff option in Question 1 and also gives a T₁ witness.",
+      "definitions": "The locally installed TopologicalSpace makes T2Space assert that distinct vertices admit disjoint open neighborhoods.",
+      "dependencies": "Mathlib supplies T2Space and the inherited Hausdorff topology on the subtype of the ultrafilter space.",
+      "hypotheses": "The existential witness must carry this Hausdorff topology. Its countable compactness and the graph's closedness use the same topology.",
+      "nonvacuity": "The finite-block principal extension is a small type, since the disjoint union is small and ultrafilters and the subtype stay in that universe.",
+      "quantifiers": "The proposition existentially chooses a carrier and a topology before choosing a graph on that same carrier.",
+      "scope_and_credit": "Feldman and Wilce explicitly ask for a T₁ or Hausdorff witness in Question 1 on printed page 5. The README specifies the Hausdorff choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty space satisfies the cover condition through the empty subcover. The graph's size requirement forces an infinite witness carrier.",
+      "clause": "countable-compactness",
+      "conclusion": "The target requires countable compactness of X itself. The countable product of X lies outside the asserted hypothesis.",
+      "definitions": "Mathlib's CountablyCompactSpace expresses the countable open cover condition by applying IsCountablyCompact to the whole space.",
+      "dependencies": "The frozen import Mathlib.Topology.Compactness.CountablyCompact supplies the predicate used in the existential conjunction.",
+      "hypotheses": "The topology chosen with the witness governs the open covers and the induced topology on the principal extension in the proof.",
+      "nonvacuity": "TrureTuring constructs a selector and proves countable compactness of the entire principal extension, which contains the finite blocks.",
+      "quantifiers": "For the single witness space, the countable compactness condition covers every countable open cover and permits a finite subcover depending on the cover.",
+      "scope_and_credit": "Question 1 requires countable compactness on page 5. Footnote 3 on pages 3–4 and Lemma 2(b) give the relation to ω-limit point compactness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For each diagonal pair, its exclusion is compatible with closedness only when an open product neighborhood can avoid all edges.",
+      "clause": "whole-product-closed-orthogonality",
+      "conclusion": "The graph supplies a closed subset in the entire product, and the loopless field excludes every diagonal pair from that subset.",
+      "definitions": "SimpleGraph enforces symmetry and irreflexivity. Its adjacency set here is a set of pairs in the full product.",
+      "dependencies": "SimpleGraph supplies adjacency laws and Mathlib.Topology.Constructions.SumProd supplies the ambient product topology.",
+      "hypotheses": "The IsClosed predicate uses the product topology on X × X induced by the same chosen topology on both factors.",
+      "nonvacuity": "The principal-only fibre graph has same-block edges, and the section containing a selector point provides an edge-free square at that point.",
+      "quantifiers": "After choosing the space and topology, the statement chooses one graph whose adjacency relation serves every clique clause.",
+      "scope_and_credit": "The authors define orthogonality at the start of §1 on page 1 and expressly require closure in X² in Remark 1(ii) on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and singleton subsets satisfy the clique predicate and are finite. A clique with two distinct members is also covered.",
+      "clause": "all-cliques-finite",
+      "conclusion": "Every R-clique is finite. This asserts the finiteness part of Definition 1 for the witness relation.",
+      "definitions": "SimpleGraph.IsClique is pairwise adjacency on distinct members. Set.Finite requires actual finiteness of the subset.",
+      "dependencies": "Mathlib.Combinatorics.SimpleGraph.Clique supplies IsClique, and Set.Finite applies directly to arbitrary sets of vertices.",
+      "hypotheses": "Only the clique premise is assumed for each candidate subset. An arbitrary infinite subset is included in the quantifier.",
+      "nonvacuity": "In the witness any clique with an edge lies in the image of one finite fibre, while cliques with at most one vertex are finite directly.",
+      "quantifiers": "The universal binder covers every subset K of the witness carrier, and each clique implication uses the same existentially chosen R.",
+      "scope_and_credit": "The paragraph preceding Definition 1 on page 2 defines cliques. Definition 1 defines finite cliques, and Lemma 2(b) proves finiteness for closed orthogonalities on a countably compact space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty clique has size zero, and a singleton defeats a proposed bound of zero. The witness supplies a clique of size N + 1 for every N.",
+      "clause": "no-uniform-clique-bound",
+      "conclusion": "Classically the negated bound means that every N has a clique strictly larger than N. This fixes the positive existence statement requested by Question 1.",
+      "definitions": "The preceding finiteness conjunct ensures that K.ncard agrees with the usual finite cardinality for every clique tested against N.",
+      "dependencies": "Mathlib.Data.Set.Card supplies Set.ncard. TrureTuring supplies exact clique sizes through the finite-fibre application in the proof.",
+      "hypotheses": "The prospective bound must be uniform over all R-cliques, and the comparison includes equality at N.",
+      "nonvacuity": "The block over n has n + 1 vertices. The upstream theorem yields a clique of prescribed size N + 1, so a uniform bound would force N + 1 ≤ N.",
+      "quantifiers": "The negation covers the existence of a single natural number that works for every clique of the same graph.",
+      "scope_and_credit": "Definition 1 on page 2 specifies the uniform bound, and Question 1 on page 5 asks for finite yet unbounded cliques. Section 4 on page 10 gives the authors' conditional finite-block construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aed541427c379041ba6187216f05c74ed034b5585942978de24b25a58fb1073b",
+  "repository": "lean4human/L4H-20261209-102036-F1AA-FeldmanWilceCountablyCompactUnboundedCliques",
+  "reviewer_operation": "site-review-wETK8OZXqT3bQyIge7_S4akik3t3QMJaBCkvRw-FNuM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v1 PDF poses Question 1 on page 5 and expressly offers a Hausdorff witness. Definition 1 on page 2 requires all cliques finite and explains boundedness as one natural-number bound for all clique sizes. The graph chosen once in the frozen proposition has symmetric and irreflexive adjacency, as defined at the start of §1. Remark 1(ii) on page 3 requires closure in X², and the target asserts exactly this on the product carrying the chosen topology. CountablyCompactSpace supplies the countable open cover condition used by Lemma 2(b) on page 4. The separate finiteness clause makes Set.ncard an actual finite cardinality on every clique, so negating the single uniform bound retains the full unboundedness assertion. The authors present the finite-block construction conditionally in §4 on page 10 and list Question 1 as unresolved in the verification note on page 12. The TrureTuring theorem supplies the selector and topological graph in the separate positive proof.",
+  "source_digest": "2eea87875e1f545f74f40f4a366d4a105acb5d331159e171b9e2aeded0da1f5d",
+  "target_id": "proposition"
+}

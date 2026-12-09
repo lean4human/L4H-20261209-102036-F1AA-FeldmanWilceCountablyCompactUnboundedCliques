@@ -24,6 +24,30 @@
           "value": "这样的例子表明，即使在 Hausdorff 空间中，可数紧性也不足以蕴含有界团性质。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty and singleton sets are cliques. Finiteness is a separate conjunct, so cardinality comparisons only characterize actual finite clique sizes. The no-bound clause excludes every finite carrier.",
+        "correspondence": {
+          "conclusion": "Every clique of the chosen graph is finite, and no natural number bounds all clique sizes for that graph.",
+          "correspondence": "T2Space selects the explicitly offered Hausdorff case. CountablyCompactSpace, SimpleGraph, IsClosed and IsClique express the topological and graph requirements, and Set.ncard measures the finite clique sizes.",
+          "definitions": "Orthogonality and pairwise cliques follow §1 and Definition 1. Remark 1(ii) requires whole-product closedness. Lemma 2(b) uses the usual countable compactness condition.",
+          "hypotheses": "The target chooses a single countably compact Hausdorff space and a symmetric irreflexive adjacency relation closed in the product of that space with itself.",
+          "reviewer": "site-review-wETK8OZXqT3bQyIge7_S4akik3t3QMJaBCkvRw-FNuM",
+          "scope": "This is the affirmative Hausdorff statement of Question 1. The nonseparated FCP implication of Remark 2, the power question of Remark 4, and the chromatic Questions 2 and 3 have different assertions.",
+          "source_statement": "David V. Feldman and Alexander Wilce, A Note on Compactness and Clique Size, arXiv:2608.13320v1, §1, Question 1, printed and PDF page 5."
+        },
+        "dependencies": "The frozen proposition imports Mathlib's simple-graph clique definitions, natural set cardinality, countable compactness and product topology. The separate proof imports the fixed TrureTuring SectionClosedGraph theorem.",
+        "domains": "The witness lies in Type and uses its chosen topology on both factors of the product. Cliques range over all set-valued vertex subsets, and natural numbers are candidate uniform bounds.",
+        "evidence": {
+          "audit_sha256": "9f87eee268a4f0ecf903e8e1c5691a18bc46e134f09efa2656fdfe2473b8c296",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aed541427c379041ba6187216f05c74ed034b5585942978de24b25a58fb1073b"
+        },
+        "nonvacuity": "The proof uses the countable union of the blocks Fin (n + 1) and obtains cliques of every prescribed finite size in one graph, including the size N + 1 needed for each bound N.",
+        "preparer": "site-publication-b48d5c441407f57fe6cbeba7d68bea86707c209a",
+        "reviewer": "site-review-wETK8OZXqT3bQyIge7_S4akik3t3QMJaBCkvRw-FNuM",
+        "source_sha256": "2eea87875e1f545f74f40f4a366d4a105acb5d331159e171b9e2aeded0da1f5d",
+        "target_digest": "6db1edcbaf097fa44ea4722298c3b6c2b69457e1c45fd3ecb0b5889251c9c3bc"
+      },
       "source": {
         "authors": [
           "David V. Feldman",
@@ -35,7 +59,7 @@
         "revision": "b48d5c441407f57fe6cbeba7d68bea86707c209a",
         "sha256": "2eea87875e1f545f74f40f4a366d4a105acb5d331159e171b9e2aeded0da1f5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6db1edcbaf097fa44ea4722298c3b6c2b69457e1c45fd3ecb0b5889251c9c3bc"
     }
   }
