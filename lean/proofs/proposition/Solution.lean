@@ -7,8 +7,10 @@ open Set D5.S3.Topology.StoneCech.SectionClosedGraph
 theorem wishpool_solution : wishpool_target_prop := by
   let A := Σ n : ℕ, Fin (n + 1)
   let q : A → ℕ := Sigma.fst
+  let block (b : ℕ) (i : Fin (b + 1)) : A :=
+    @Sigma.mk ℕ (fun n => Fin (n + 1)) b i
   have fibre_eq_range (b : ℕ) :
-      q ⁻¹' ({b} : Set ℕ) = Set.range (Sigma.mk b : Fin (b + 1) → A) := by
+      q ⁻¹' ({b} : Set ℕ) = Set.range (block b) := by
     ext a
     constructor
     · intro ha
@@ -19,14 +21,15 @@ theorem wishpool_solution : wishpool_target_prop := by
     · rintro ⟨i, rfl⟩
       rfl
   have finite_fibres (b : ℕ) : (q ⁻¹' ({b} : Set ℕ)).Finite := by
-    rw [fibre_eq_range]
+    rw [fibre_eq_range b]
     exact Set.finite_range _
   have unbounded_fibres (n : ℕ) : ∃ b : ℕ, n ≤ (q ⁻¹' ({b} : Set ℕ)).ncard := by
     refine ⟨n, ?_⟩
-    have block_injective : Function.Injective (Sigma.mk n : Fin (n + 1) → A) := by
-      intro i j h
-      exact eq_of_heq (Sigma.mk.inj_iff.mp h).2
-    rw [fibre_eq_range, Set.ncard_range_of_injective block_injective, Nat.card_fin]
+    have block_injective : Function.Injective (block n) := by
+      intro i j hij
+      apply Fin.ext
+      exact congrArg (fun a : A => a.2.val) hij
+    rw [fibre_eq_range n, Set.ncard_range_of_injective block_injective, Nat.card_fin]
     exact Nat.le_succ n
   obtain ⟨Y, _, _, _, _, _, hcompact, hclosed, hfinite, hsizes⟩ :=
     exists_countablyCompact_closed_fibreGraph q finite_fibres unbounded_fibres
